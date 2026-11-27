@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ֆիզմաթ կինո</title>
+<meta name="description" content="Ֆիզմաթ 2027. տետրի շարժվող բացատրությունները">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111823" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B7F8A'/%3E%3Cpath d='M25 19l22 13-22 13z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800;900&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+/* Layout: one phone-width column. Each lesson is one screen: an animated stage on top,
+   one sentence of explanation under it, and three controls at thumb height (back, play, forward). */
+:root{
+  --bg:#F3F6FA; --card:#FFFFFF; --ink:#1E2A3A; --mute:#5B6878; --line:#D5DDE7; --on:#FFFFFF; --blk:#C3CDD9;
+  --teal:#0B7F8A; --blue:#2460CF; --violet:#6B3FD4; --orange:#E2630F; --red:#D93C41; --green:#117A53; --sun:#F5B400;
+  --teal-t:#E0F4F5; --blue-t:#EAF1FD; --violet-t:#F0EAFD; --orange-t:#FEEFE3; --green-t:#E3F5EC; --sun-t:#FFF4CC;
+  --wood:#B5793F; --wood-d:#8A5A2B; --steel:#56657A;
+  --font:"Noto Sans Armenian","DejaVu Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111823; --card:#1B2431; --ink:#E9EEF5; --mute:#9AA8BA; --line:#34435A; --on:#0E141C; --blk:#4A5A70;
+  --teal:#35BECB; --blue:#78A4F3; --violet:#A98DF3; --orange:#F5914C; --red:#F27478; --green:#45C593; --sun:#F5C02E;
+  --teal-t:#0F3438; --blue-t:#182C50; --violet-t:#2B2252; --orange-t:#45260F; --green-t:#123A2B; --sun-t:#3D3109;
+  --wood:#C48A50; --wood-d:#7A4F25; --steel:#A9B6C7; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111823; --card:#1B2431; --ink:#E9EEF5; --mute:#9AA8BA; --line:#34435A; --on:#0E141C; --blk:#4A5A70;
+  --teal:#35BECB; --blue:#78A4F3; --violet:#A98DF3; --orange:#F5914C; --red:#F27478; --green:#45C593; --sun:#F5C02E;
+  --teal-t:#0F3438; --blue-t:#182C50; --violet-t:#2B2252; --orange-t:#45260F; --green-t:#123A2B; --sun-t:#3D3109;
+  --wood:#C48A50; --wood-d:#7A4F25; --steel:#A9B6C7; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+.app{max-width:480px;margin:0 auto;padding-block:0 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0}
+.brand{font-weight:900;font-size:1.05rem;flex:1;min-width:0}
+.brand i{font-style:normal;color:var(--teal)}
+.code{border:2px solid var(--ink);border-radius:8px;padding:1px 9px;font-weight:800;font-size:.85rem;white-space:nowrap}
+.back{border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:800;border-radius:12px;min-height:40px;padding:0 12px;box-shadow:inset 0 0 0 1.5px var(--line)}
+button{font-family:inherit;cursor:pointer}
+button,a{touch-action:manipulation}
+.top,.ctl,.pace,.dots,.caph{-webkit-user-select:none;user-select:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1{font-size:1.3rem;line-height:1.15;font-weight:900;margin:8px 0 2px;text-wrap:balance}
+p{margin:0}
+.mute{color:var(--mute)}
+
+/* home */
+.lead{color:var(--mute);margin:2px 0 14px}
+.grp{font-weight:800;font-size:.8rem;color:var(--mute);margin:16px 2px 6px}
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;text-decoration:none;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tile .ic{width:52px;height:52px;border-radius:15px;background:var(--ct);color:var(--c);display:grid;place-items:center}
+.tile .ic svg{width:26px;height:26px}
+.tile b{display:block;font-weight:800;line-height:1.2}
+.tile .k{font-size:.78rem;font-weight:800;color:var(--c)}
+.tile .s{display:block;font-size:.82rem;color:var(--mute);line-height:1.3}
+.tile .r{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tile .ok{font-size:.72rem;font-weight:800;color:var(--green);white-space:nowrap}
+.miss{background:var(--sun-t);border-radius:14px;padding:10px 14px;font-weight:700;margin-bottom:6px}
+.tile .cd{font-size:.74rem;font-weight:800;border:1.5px solid var(--line);border-radius:7px;padding:1px 7px;white-space:nowrap;color:var(--mute)}
+
+/* lesson player */
+.scene{display:flex;flex-direction:column;gap:12px}
+.chip{display:inline-block;background:var(--ct);color:var(--c);font-weight:800;font-size:.78rem;border-radius:999px;padding:2px 11px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.sv{width:100%;height:auto;display:block}
+.cap{min-height:11em;display:flex;flex-direction:column}
+.capn{font-size:.78rem;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.cap p{font-weight:600;font-size:1.06rem;line-height:1.5;flex:1}
+.cap p b{color:var(--c)}
+.dots{display:flex;justify-content:center}
+.dot{border:0;background:none;padding:0;width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+.dot i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dot.on i{background:var(--c)} .dot.now i{transform:scale(1.5)}
+.bar{height:5px;border-radius:3px;background:var(--bg);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:3px}
+.caph{display:flex;justify-content:space-between;align-items:center;min-height:40px;margin-bottom:2px}
+.again{border:0;border-radius:999px;background:var(--ct);color:var(--c);font-weight:800;font-size:.8rem;min-height:40px;padding:0 13px}
+.pace{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--mute)}
+.pace span{margin-right:4px}
+.pace button{border:0;border-radius:999px;min-height:40px;padding:0 13px;font-weight:800;font-size:.82rem;background:var(--card);color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pace button.on{background:var(--c);color:var(--on);box-shadow:none}
+.ctl{display:grid;grid-template-columns:56px 1fr 56px;gap:10px;position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-bottom:-8px}
+.btn{min-height:54px;border:0;border-radius:16px;background:var(--c);color:var(--on);font-weight:800;font-size:1.05rem}
+.rb{min-height:54px;border:0;border-radius:16px;background:var(--card);color:var(--ink);font-weight:900;font-size:1.5rem;box-shadow:inset 0 0 0 1.5px var(--line)}
+.rb:disabled{opacity:.35}
+.end{border-radius:16px;padding:12px 14px;background:var(--sun-t);scroll-margin-bottom:96px}
+.end .el{font-size:.78rem;font-weight:800;color:var(--mute)}
+.end p{font-weight:800;font-size:1.02rem;line-height:1.4;margin:1px 0 6px}
+.end span{display:block;font-weight:600;font-size:.88rem;color:var(--mute)}
+.instant *{transition:none!important;animation:none!important}
+
+/* shared svg text */
+.sv text{font-family:var(--font);fill:var(--ink)}
+.sv .t-m{fill:var(--mute);font-weight:700;font-size:10.5px}
+.sv .fade{opacity:0;transition:opacity .5s} .sv .fade.on{opacity:1}
+
+/* lesson: digit sum and 9 */
+.n9{font-size:22px;font-weight:900}
+.n9 tspan{transition:fill .5s}
+.n9.hot tspan{fill:var(--orange)}
+.blk{fill:var(--blk);transition:fill .6s}
+.blk.g{fill:var(--green);opacity:.55}
+.lf{fill:var(--blk);transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,.7,.3,1),fill .35s}
+.lf.unit{fill:var(--blue)} .lf.out{fill:var(--orange)}
+.tray{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.grp9{fill:none;stroke:var(--green);stroke-width:2.5}
+.x10{fill:var(--red)}
+.sum{font-size:13px;font-weight:900}
+
+/* lesson: the saw and the log */
+.cut{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+.cut.done{stroke:var(--card);stroke-width:5;stroke-dasharray:none}
+.badge{opacity:0;transition:opacity .3s} .badge.done{opacity:1}
+#saw{transition:transform .4s ease,opacity .3s}
+#saw .blade.cutting{animation:cutting .55s ease-in-out}
+@keyframes cutting{50%{transform:translateY(46px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stats div{background:var(--bg);border-radius:13px;text-align:center;padding:6px 4px}
+.stats b{display:block;font-size:1.6rem;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--c)}
+.stats span{font-size:.75rem;color:var(--mute);font-weight:600}
+
+/* lesson: the sieve */
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.c{aspect-ratio:1;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:800;font-size:.82rem;display:grid;place-items:center;font-variant-numeric:tabular-nums;transition:background .25s,color .25s,transform .25s,opacity .3s}
+.c.one{opacity:.4}
+.c.x{color:var(--xc);background:var(--xt);text-decoration:line-through;text-decoration-thickness:2px;font-weight:600}
+.c.keep{background:var(--xc);color:var(--on);font-weight:900}
+.c.prime{background:var(--teal);color:var(--on);font-weight:900}
+.c.pop{transform:scale(1.15)}
+.c.mark{outline:3px solid var(--sun);outline-offset:1px;transform:scale(1.2);z-index:1}
+.p2{--xc:var(--blue);--xt:var(--blue-t)} .p3{--xc:var(--orange);--xt:var(--orange-t)} .p5{--xc:var(--green);--xt:var(--green-t)} .p7{--xc:var(--violet);--xt:var(--violet-t)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;font-weight:800;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--xc)}
+/* lesson: dots and rectangles */
+.d13{fill:var(--blue);transition:transform .9s cubic-bezier(.3,.7,.3,1),opacity .4s,fill .5s}
+.d13.spare{fill:var(--orange)} .d13.prime{fill:var(--teal)}
+
+/* lesson: is it prime */
+.chk{display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 0}
+.chn{font-size:2rem;font-weight:900;line-height:1.1;border-radius:14px;padding:2px 16px;transition:background .4s,color .4s}
+.chn.prime{background:var(--teal);color:var(--on)}
+.chn.sm{font-size:1.4rem;padding:0 4px}
+.chrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.chp{width:60px;border-radius:12px;background:var(--bg);text-align:center;padding:5px 2px 6px;transition:background .35s,opacity .35s;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chp b{display:block;font-size:1.15rem;font-weight:900;line-height:1.2}
+.chp span{display:block;font-size:.62rem;font-weight:700;line-height:1.2;min-height:2.4em;color:var(--mute)}
+.chp.no{background:var(--orange-t);box-shadow:none} .chp.no b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--orange)}
+.chp.yes{background:var(--green);box-shadow:none} .chp.yes b,.chp.yes span{color:var(--on)}
+.chp.stop{background:var(--sun-t);box-shadow:inset 0 0 0 2px var(--sun)}
+.chnote{min-height:2.7em;font-size:.86rem;font-weight:700;text-align:center;opacity:0;transition:opacity .4s}
+.chnote.on{opacity:1}
+.ch2{display:flex;align-items:center;gap:8px;border-top:1.5px dashed var(--line);padding-top:10px;opacity:0;transition:opacity .5s}
+.ch2.on{opacity:1}
+.ch2 .chp{width:54px}
+
+/* lesson: factor tree */
+.tn circle{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.tn text{font-size:15px;font-weight:900}
+.tn.pr circle{fill:var(--teal);stroke:none} .tn.pr text{fill:var(--on)}
+.te{stroke:var(--mute);stroke-width:1.8}
+.sum.hot{fill:var(--teal);font-size:15px;transition:fill .4s}
+
+/* lesson: column factorisation */
+.lad{display:flex;flex-direction:column;align-items:center;gap:12px;padding:2px 0}
+.ladt{display:grid;gap:0}
+.lrow{display:grid;grid-template-columns:76px 60px;font-size:1.5rem;font-weight:900;line-height:1.55;font-variant-numeric:tabular-nums}
+.ln{text-align:right;padding-right:14px;border-right:3px solid var(--ink);opacity:0;transition:opacity .45s}
+.lp{padding-left:14px;color:var(--c);opacity:0;transition:opacity .45s,color .4s}
+.lrow.n .ln{opacity:1} .lrow.p .lp{opacity:1}
+.ladt.done .lp{color:var(--teal)}
+.ladr{font-weight:900;font-size:1.15rem;background:var(--teal);color:var(--on);border-radius:12px;padding:3px 14px;opacity:0;transition:opacity .5s}
+.ladr.on{opacity:1}
+
+/* lesson: divisor pairs */
+.arc{fill:none;stroke-width:2.5;stroke:var(--k)}
+.arct{font-size:11.5px;font-weight:900;fill:var(--k)!important}
+.dv rect{fill:var(--k)} .dv text{font-size:13px;font-weight:900;fill:var(--on)!important}
+.k0{--k:var(--blue)} .k1{--k:var(--orange)} .k2{--k:var(--green)} .k3{--k:var(--violet)} .k4{--k:var(--teal)}
+
+/* wide screens and a phone held sideways: picture on the left, text and controls on the right */
+@media (min-width:760px){
+  .app{max-width:960px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr}
+  .scene{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 18px;align-items:start}
+  .scene>.lh{grid-column:1/-1}
+  .scene>.st{grid-column:1;grid-row:2/span 5}
+  .scene>:not(.lh):not(.st){grid-column:2}
+  .ctl{position:static;padding:0;margin:0}
+}
+@media (min-width:760px) and (max-height:520px){
+  .scene>.st{max-width:min(100%,calc(100vh - 120px))}
+  .cap{min-height:0}
+}
+/* the timer bar still runs for people who turn motion off: it is information, not decoration */
+@media (prefers-reduced-motion: reduce){ *:not(#bar){animation:none!important;transition:none!important} }
+</style>
+
+<div class="app">
+  <header class="top">
+    <button class="back" id="back" hidden>‹ Բոլորը</button>
+    <div class="brand" id="brand">Ֆիզմաթ <i>կինո</i></div>
+    <span class="code" id="code" hidden></span>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+let cleanup = [];
+const later = (f, ms) => { const t = setTimeout(f, ms); cleanup.push(() => clearTimeout(t)); };
+const stopAll = () => { cleanup.forEach(f => f()); cleanup = []; };
+
+/* ============================================================ lesson: why the digit sum works for 9 */
+const NINE = {
+  rule: 'Թիվը բաժանվում է 9-ի, եթե նրա թվանշանների գումարը բաժանվում է 9-ի։ 3-ի համար կանոնը նույնն է։',
+  setup(st) {
+    const src = [];
+    for (let i = 0; i < 2; i++) src.push([24 + 76 * i + 59, 39, .4]);
+    for (let i = 0; i < 3; i++) src.push([192.5 + 14 * i, 38.5, .4]);
+    for (let i = 0; i < 4; i++) src.push([264 + 17 * i, 66, .9]);
+    let g = '<text class="n9" id="num" x="170" y="22" text-anchor="middle"><tspan>2</tspan><tspan>3</tspan><tspan>4</tspan></text>';
+    for (let i = 0; i < 2; i++) {
+      g += `<rect class="blk h" x="${24 + 76 * i}" y="34" width="64" height="64" rx="6"/>`;
+      for (let k = 1; k < 10; k++) g += `<path d="M${24 + 76 * i + 6.4 * k} 34v64M${24 + 76 * i} ${34 + 6.4 * k}h64" stroke="var(--card)" stroke-width=".7" opacity=".7"/>`;
+    }
+    for (let i = 0; i < 3; i++) {
+      g += `<rect class="blk t" x="${188 + 14 * i}" y="34" width="9" height="64" rx="3"/>`;
+      for (let k = 1; k < 10; k++) g += `<path d="M${188 + 14 * i} ${34 + 6.4 * k}h9" stroke="var(--card)" stroke-width=".7" opacity=".7"/>`;
+    }
+    g += `<text class="t-m" x="94" y="113" text-anchor="middle">2 հարյուրյակ</text><text class="t-m" x="206" y="113" text-anchor="middle">3 տասնյակ</text><text class="t-m" x="290" y="113" text-anchor="middle">4 միավոր</text>
+      <text class="t-m fade" id="l100" x="94" y="130" text-anchor="middle" style="fill:var(--green);font-size:12px;font-weight:900">100 = 99 + 1</text>
+      <text class="t-m fade" id="l10" x="206" y="130" text-anchor="middle" style="fill:var(--green);font-size:12px;font-weight:900">10 = 9 + 1</text>
+      <text class="t-m" x="20" y="154">9-ական խմբերից դուրս մնացածները</text>
+      <rect class="tray" x="14" y="160" width="312" height="40" rx="12"/>
+      <rect class="grp9 fade" id="grp" x="21" y="166" width="234" height="28" rx="9"/>`;
+    for (let i = 0; i < 9; i++) g += `<rect class="lf${i > 4 ? ' unit' : ''}" x="${26 + 26 * i}" y="172" width="16" height="16" rx="4"/>`;
+    g += `<rect class="x10 fade" id="x10" x="264" y="172" width="16" height="16" rx="4"/>
+      <text class="sum fade" id="sum" x="170" y="224" text-anchor="middle"></text>`;
+    st.innerHTML = `<svg class="sv" viewBox="0 0 340 234" role="img" aria-label="234-ը՝ հարյուրյակներ, տասնյակներ, միավորներ">${g}</svg>`;
+    const lf = [...st.querySelectorAll('.lf')];
+    lf.forEach((e, i) => { e.style.transform = `translate(${src[i][0] - (34 + 26 * i)}px,${src[i][1] - 180}px) scale(${src[i][2]})`; });
+    const q = s => st.querySelector(s);
+    return { lf, q, say(t) { q('#sum').textContent = t; q('#sum').classList.add('on'); },
+      out(ids, lab, grp, at) {
+        ids.forEach((i, k) => at(() => lf[i].classList.add('out'), k * 320));
+        at(() => { ids.forEach(i => lf[i].style.transform = 'none'); }, ids.length * 320 + 600);
+        at(() => { if (grp) st.querySelectorAll(grp).forEach(e => e.classList.add('g')); if (lab) q(lab).classList.add('on'); }, ids.length * 320 + 1300);
+      } };
+  },
+  steps: [
+    { t: 'Վերցնենք <b>234</b>-ը։ Նրա մեջ կա 2 հարյուրյակ, 3 տասնյակ և 4 միավոր։ Բաժանվո՞ւմ է այն 9-ի։', d: 0, run() {} },
+    { t: 'Փորձենք ամեն ինչ դասավորել 9-ական խմբերով։ Տասնյակից 9-ը խմբավորվում է, իսկ <b>1 հատ մնում է դուրս</b>։ Երեք տասնյակից՝ 3 հատ։', d: 3200, run(a, at) { a.out([2, 3, 4], '#l10', '.blk.t', at); } },
+    { t: 'Հարյուրյակից 99-ը խմբավորվում է (դա 11 հատ 9 է), և նորից <b>1 հատ է մնում</b>։ Երկու հարյուրյակից՝ 2 հատ։', d: 2900, run(a, at) { a.out([0, 1], '#l100', '.blk.h', at); } },
+    { t: 'Միավորները ոչ մի խմբի մեջ չեն, նրանք էլ են դրսում։ Դրսում հավաքվեց <b>2 + 3 + 4</b> հատ։ Սրանք հենց թվի թվանշաններն են։', d: 3400, run(a, at) { a.out([5, 6, 7, 8], null, null, at); at(() => { a.say('2 + 3 + 4 = 9'); a.q('#num').classList.add('hot'); }, 2900); } },
+    { t: 'Դրսում մնացած 9 հատը ևս մեկ լրիվ խումբ է։ Ոչինչ չմնաց, ուրեմն <b>234-ը բաժանվում է 9-ի</b>։ Բավական էր գումարել թվանշանները։', d: 700, run(a, at) { a.q('#grp').classList.add('on'); a.say('9-ը բաժանվում է 9-ի, ուրեմն 234-ը նույնպես'); } },
+    { t: 'Իսկ <b>235</b>-ը՞։ Դրսում կլիներ 2 + 3 + 5 = 10 հատ։ Ինը խմբավորվում է, մեկը մնում է։ Ուրեմն 235-ը 9-ի բաժանելիս տալիս է <b>1 մնացորդ</b>։', d: 700, run(a, at) { a.q('#num').lastChild.textContent = '5'; a.q('#x10').classList.add('on'); a.say('235՝ 2 + 3 + 5 = 10 = 9 + 1. մնացորդը 1'); } },
+  ],
+};
+
+/* ============================================================ lesson: cuts and pieces */
+const GAPS = {
+  rule: 'Կտրվածքները մեկով պակաս են կտորներից, բացերը՝ սյուներից, դադարները՝ զարկերից։',
+  setup(st) {
+    const n = 10, X0 = 20, X1 = 320, Y = 62, H = 40, cx = i => X0 + (X1 - X0) * i / n;
+    let g = `<rect x="${X0}" y="${Y}" width="${X1 - X0}" height="${H}" rx="12" fill="var(--wood)"/><ellipse cx="${X1 - 3}" cy="${Y + H / 2}" rx="5" ry="${H / 2 - 3}" fill="var(--wood-d)" opacity=".55"/>`;
+    for (let i = 1; i < n; i++) g += `<line class="cut" id="c${i}" x1="${cx(i)}" y1="${Y - 3}" x2="${cx(i)}" y2="${Y + H + 3}"/>
+      <g class="badge" id="b${i}"><circle cx="${cx(i)}" cy="${Y - 14}" r="8.5" fill="var(--c)"/><text x="${cx(i)}" y="${Y - 10.4}" text-anchor="middle" font-size="9.5" font-weight="900" style="fill:var(--on)">${i}</text></g>`;
+    g += `<g id="pl"></g><g id="saw" style="transform:translate(${cx(1)}px,0)"><g class="blade"><rect x="-6" y="2" width="12" height="10" rx="3" fill="var(--orange)"/><path d="M-2.5 12h5v34l-2.5 5-2.5-5z" fill="var(--steel)"/></g></g>`;
+    let posts = '<g class="fade" id="posts" transform="translate(0,-14)"><rect x="40" y="186" width="260" height="6" rx="3" fill="var(--green-t)"/>';
+    for (let i = 0; i < 5; i++) posts += `<rect x="${56 + 57 * i - 5}" y="150" width="10" height="40" rx="3" fill="var(--wood)"/>`;
+    for (let i = 0; i < 4; i++) posts += `<path d="M${56 + 57 * i + 9} 168h39" stroke="var(--violet)" stroke-width="2.5" stroke-linecap="round"/><text x="${56 + 57 * i + 28.5}" y="163" text-anchor="middle" font-size="9" font-weight="800" style="fill:var(--violet)">${i + 1}</text>`;
+    posts += '<text class="t-m" x="170" y="206" text-anchor="middle">5 սյուն, 4 բաց</text></g>';
+    st.innerHTML = `<svg class="sv" viewBox="0 0 340 198" role="img" aria-label="Գերան և սղոց">${g}${posts}</svg>
+      <div class="stats"><div><b id="sk">0</b><span>կտրվածք</span></div><div><b id="sp">1</b><span>կտոր</span></div><div><b id="sm">0</b><span>րոպե (3-ական)</span></div></div>`;
+    const q = s => st.querySelector(s);
+    let k = 0;
+    function paint() {
+      q('#sk').textContent = k; q('#sp').textContent = k + 1; q('#sm').textContent = k * 3;
+      for (let i = 1; i < n; i++) { q('#c' + i).classList.toggle('done', i <= k); q('#b' + i).classList.toggle('done', i <= k); }
+      let t = '';
+      for (let i = 1; i <= k + 1; i++) { const a = cx(i - 1), b = i <= k ? cx(i) : X1; t += `<text class="t-m" x="${(a + b) / 2}" y="${Y + H + 20}" text-anchor="middle">${i <= k || k === n - 1 ? i : (k ? i + '-րդ կտոր' : '1 կտոր')}</text>`; }
+      q('#pl').innerHTML = t;
+      q('#saw').style.opacity = k >= n - 1 ? 0 : 1;
+      if (k < n - 1) q('#saw').style.transform = `translate(${cx(k + 1)}px,0)`;
+    }
+    paint();
+    return { q, cutTo(m, at) { let d = 0; for (let j = k + 1; j <= m; j++) { at(() => { const b = q('#saw .blade'); b.classList.remove('cutting'); void b.getBoundingClientRect(); b.classList.add('cutting'); }, d); at(() => { k = j; paint(); }, d + 300); d += 1100; } } };
+  },
+  steps: [
+    { t: '10 մետրանոց գերանը պետք է դարձնել <b>10 կտոր</b>։ Թվում է՝ 10 կտոր, ուրեմն 10 կտրվածք։ Ստուգենք։', d: 0, run() {} },
+    { t: 'Առաջին կտրվածքը։ Մեկ անգամ սղոցեցինք, և արդեն <b>2 կտոր</b> ունենք։', d: 1100, run(a, at) { a.cutTo(1, at); } },
+    { t: 'Ամեն նոր կտրվածք ավելացնում է ճիշտ <b>մեկ կտոր</b>. 2 կտրվածք՝ 3 կտոր, 3 կտրվածք՝ 4 կտոր։', d: 2200, run(a, at) { a.cutTo(3, at); } },
+    { t: 'Շարունակենք մինչև վերջ և հետևենք հաշվիչներին։ Կտորները միշտ մեկով առաջ են։', d: 6600, run(a, at) { a.cutTo(9, at); } },
+    { t: '<b>9 կտրվածք, 10 կտոր։</b> Վերջին կտրվածքը միանգամից երկու կտոր տվեց։ Ժամանակը՝ 9 · 3 = 27 րոպե, ոչ թե 30։', d: 300, run() {} },
+    { t: 'Նույն բանն է ամենուր, որտեղ կա «ծայրեր և միջակայքեր». <b>5 սյան միջև 4 բաց կա</b>, 6 հարկի միջև՝ 5 աստիճանավանդակ, 6 զարկի միջև՝ 5 դադար։', d: 600, run(a) { a.q('#posts').classList.add('on'); } },
+  ],
+};
+
+/* ============================================================ lesson: the sieve of Eratosthenes */
+const SIEVE = {
+  rule: 'Պարզ թիվը բաժանվում է միայն 1-ի և ինքն իրեն։ Մինչև 100 թվերը ստուգելու համար բավական են 2-ը, 3-ը, 5-ը և 7-ը։',
+  setup(st) {
+    st.innerHTML = `<div class="grid">${Array.from({ length: 100 }, (_, i) => `<div class="c">${i + 1}</div>`).join('')}</div>
+      <div class="legend"><span>Ջնջված են բազմապատիկները՝</span>${[2, 3, 5, 7].map(p => `<span class="p${p}"><i></i>${p}-ի</span>`).join('')}</div>`;
+    const cell = n => st.querySelector('.grid').children[n - 1], by = {};
+    return { cell, by,
+      strike(p, at) { at(() => { cell(p).className = `c keep p${p}`; }, 0); let j = 0; for (let m = 2 * p; m <= 100; m += p) if (!by[m]) { by[m] = p; const el = cell(m); at(() => { el.className = `c x p${p} pop`; }, 500 + j * (p === 2 ? 70 : 160)); at(() => el.classList.remove('pop'), 700 + j * (p === 2 ? 70 : 160)); j++; } } };
+  },
+  steps: [
+    { t: '<b>Պարզ թիվը</b> բաժանվում է միայն 1-ի և ինքն իրեն։ Գտնենք 1-ից 100 բոլոր պարզ թվերը։ 1-ը հատուկ է. այն ոչ պարզ է, ոչ բաղադրյալ։', d: 500, run(a) { a.cell(1).classList.add('one'); } },
+    { t: '<b>2-ը պարզ է։</b> Իսկ նրա մյուս բազմապատիկները՝ 4, 6, 8, …, պարզ չեն, որովհետև բաժանվում են 2-ի։ Ջնջում ենք դրանք։', d: 4200, run(a, at) { a.strike(2, at); } },
+    { t: 'Հաջորդ չջնջված թիվը <b>3-ն է</b>, ուրեմն այն պարզ է։ Ջնջում ենք 9-ը, 15-ը, 21-ը և 3-ի մնացած բազմապատիկները։', d: 3400, run(a, at) { a.strike(3, at); } },
+    { t: '4-ը արդեն ջնջված է։ Հաջորդը <b>5-ն է</b>։ Նրա բազմապատիկներից մնացել էին միայն 25-ը, 35-ը, 55-ը, 65-ը, 85-ը և 95-ը։', d: 1700, run(a, at) { a.strike(5, at); } },
+    { t: 'Հետո <b>7-ը</b>։ Ջնջվում են 49-ը, 77-ը և <b>91-ը</b>։ 91-ը պարզ է թվում, բայց 91 = 7 · 13։', d: 2000, run(a, at) { a.strike(7, at); at(() => a.cell(91).classList.add('mark'), 1400); } },
+    { t: 'Հաջորդը 11-ն է, բայց 11 · 11 = 121-ը արդեն 100-ից մեծ է, ջնջելու բան չմնաց։ Մնացած <b>25 թիվը</b> բոլորը պարզ են։', d: 1600, run(a, at) { a.cell(91).classList.remove('mark'); let c = 0; for (let i = 2; i <= 100; i++) if (!a.by[i]) { const el = a.cell(i); at(() => { el.className = 'c prime pop'; }, c * 45); at(() => el.classList.remove('pop'), c * 45 + 200); c++; } } },
+  ],
+};
+
+/* ============================================================ lesson: prime and composite as rows of dots */
+const RECT = {
+  rule: 'Բաղադրյալ թիվը կարելի է շարել ուղղանկյունով։ Պարզ թիվը շարվում է միայն մեկ շարքով. նրա բաժանարարները երկուսն են՝ 1-ը և ինքը։',
+  setup(st) {
+    st.innerHTML = `<svg class="sv" viewBox="0 0 340 170" role="img" aria-label="Կետերը շարվում են ուղղանկյուններով">
+      <text class="n9" id="rl" x="170" y="26" text-anchor="middle"></text>${'<circle class="d13" r="9"/>'.repeat(13)}</svg>`;
+    const ds = [...st.querySelectorAll('.d13')], lab = st.querySelector('#rl');
+    function lay(n, rows, text, prime) {
+      const per = Math.floor(n / rows), extra = n - per * rows, gap = 24;
+      const x0 = 170 - (per - 1) * gap / 2 - (extra ? 14 : 0), y0 = 100 - (rows - 1) * gap / 2;
+      ds.forEach((d, i) => {
+        const spare = i >= per * rows;
+        const x = spare ? x0 + per * gap + 12 : x0 + (i % per) * gap, y = spare ? 100 : y0 + Math.floor(i / per) * gap;
+        d.style.transform = `translate(${x}px,${y}px)`; d.style.opacity = i < n ? 1 : 0;
+        d.setAttribute('class', 'd13' + (spare && i < n ? ' spare' : '') + (prime ? ' prime' : ''));
+      });
+      lab.textContent = text;
+    }
+    lay(12, 1, '12 = 1 · 12');
+    return { lay };
+  },
+  steps: [
+    { t: '<b>12 կետը</b> կարելի է շարել մեկ երկար շարքով՝ 1 · 12։ Իսկ կարելի՞ է դրանցից ուղղանկյուն կազմել։', d: 0, run() {} },
+    { t: 'Այո. <b>2 շարք՝ 6-ական</b>։ 12 = 2 · 6, ուրեմն 2-ը և 6-ը 12-ի բաժանարարներ են։', d: 1000, run(a, at) { at(() => a.lay(12, 2, '12 = 2 · 6'), 0); } },
+    { t: 'Եվ <b>3 շարք՝ 4-ական</b>. 12 = 3 · 4։ Թիվը, որից ուղղանկյուն է ստացվում, կոչվում է <b>բաղադրյալ</b>։', d: 1000, run(a, at) { at(() => a.lay(12, 3, '12 = 3 · 4'), 0); } },
+    { t: 'Հիմա վերցնենք <b>13 կետ</b>։ Երկու շարքով՝ 6-ական, և մեկ կետ ավելորդ է մնում։', d: 1000, run(a, at) { at(() => a.lay(13, 2, '13 = 2 · 6 + 1'), 0); } },
+    { t: 'Երեք շարքով՝ նորից <b>մեկը ավելորդ է</b>։ Ինչպես էլ փորձես, 13 կետից ուղղանկյուն չի ստացվում։', d: 1000, run(a, at) { at(() => a.lay(13, 3, '13 = 3 · 4 + 1'), 0); } },
+    { t: '13-ը շարվում է միայն մեկ շարքով՝ 1 · 13։ Այդպիսի թվերը կոչվում են <b>պարզ</b>. նրանք բաժանվում են միայն 1-ի և իրենց։', d: 1000, run(a, at) { at(() => a.lay(13, 1, '13 = 1 · 13', true), 0); } },
+  ],
+};
+
+/* ============================================================ lesson: is this number prime? */
+const CHECK = {
+  rule: 'Թիվը հերթով բաժանիր 2-ի, 3-ի, 5-ի, 7-ի, 11-ի… Կանգ առ, երբ պարզ թիվը՝ բազմապատկած ինքն իրենով, մեծ է քո թվից։ Ոչ մեկին չբաժանվեց՝ թիվը պարզ է։',
+  setup(st) {
+    const chip = (p, cls, why) => `<div class="chp ${cls}" data-p="${p}"><b>${p}</b><span>${why}</span></div>`;
+    st.innerHTML = `<div class="chk"><div class="chn" id="cn">97</div>
+      <div class="chrow" id="cr">${[2, 3, 5, 7, 11].map(p => chip(p, '', '')).join('')}</div>
+      <div class="chnote" id="cx"></div>
+      <div class="ch2" id="c2"><div class="chn sm">91</div><div class="chrow">${chip(2, 'no', 'կենտ է')}${chip(3, 'no', '9 + 1 = 10')}${chip(5, 'no', 'վերջում 1')}${chip(7, 'yes', '7 · 13')}</div></div></div>`;
+    const q = s => st.querySelector(s);
+    return { q, mark(p, cls, why) { const e = q(`#cr [data-p="${p}"]`); e.className = 'chp ' + cls; e.lastChild.textContent = why; }, note(t) { q('#cx').innerHTML = t; q('#cx').classList.toggle('on', !!t); } };
+  },
+  steps: [
+    { t: '<b>97</b>-ը պարզ թի՞վ է։ Մաղն ասում է՝ այո։ Բայց ինչպե՞ս ստուգել մեկ թիվ առանց ամբողջ մաղը կառուցելու։', d: 0, run() {} },
+    { t: 'Հերթով փորձում ենք պարզ թվերը։ <b>2-ի</b> չի բաժանվում, որովհետև կենտ է։ <b>3-ի</b>՝ նույնպես. 9 + 7 = 16, իսկ 16-ը 3-ի չի բաժանվում։', d: 1500, run(a, at) { at(() => a.mark(2, 'no', 'կենտ է'), 0); at(() => a.mark(3, 'no', '9 + 7 = 16'), 1000); } },
+    { t: '<b>5-ի</b> չի բաժանվում, որովհետև վերջում 7 է։ <b>7-ի</b>՝ 97 = 7 · 13 + 6, մնացորդ կա։', d: 1500, run(a, at) { at(() => a.mark(5, 'no', 'վերջում 7'), 0); at(() => a.mark(7, 'no', 'մնացորդ 6'), 1000); } },
+    { t: 'Հաջորդ պարզ թիվը 11-ն է։ Բայց <b>11 · 11 = 121</b>, իսկ դա արդեն 97-ից մեծ է։ Այստեղ կանգ ենք առնում։', d: 800, run(a, at) { at(() => { a.mark(11, 'stop', '11 · 11 = 121'); a.note('121-ը մեծ է 97-ից'); }, 0); } },
+    { t: 'Ինչո՞ւ։ Եթե 97-ը լիներ 11 · «ինչ-որ թիվ», այդ թիվը <b>11-ից փոքր</b> կլիներ։ Իսկ 11-ից փոքրերին արդեն ստուգել ենք։', d: 600, run(a, at) { at(() => a.note('97 = 11 · <b>?</b> &nbsp;→&nbsp; «?»-ը փոքր է 11-ից, իսկ փոքրերը չեն բաժանում'), 0); } },
+    { t: 'Ուրեմն <b>97-ը պարզ է</b>։ Իսկ 91-ը նույն ճանապարհին կանգնում է 7-ի վրա. <b>91 = 7 · 13</b>, այն բաղադրյալ է։', d: 900, run(a, at) { at(() => { a.q('#cn').classList.add('prime'); a.note('97-ը պարզ է'); }, 0); at(() => a.q('#c2').classList.add('on'), 500); } },
+  ],
+};
+
+/* ============================================================ lesson: factor tree */
+const TREE = {
+  rule: 'Ամեն բաղադրյալ թիվ կարելի է գրել որպես պարզ թվերի արտադրյալ, և միայն մեկ ձևով։ Դա կոչվում է վերլուծություն պարզ արտադրիչների։',
+  setup(st) {
+    const P = { r: [170, 28], l: [100, 84], m: [240, 84], ll: [65, 140], lr: [135, 140], ml: [205, 140], mr: [275, 140] };
+    const node = (id, k, v, prime) => `<g class="fade tn${prime ? ' pr' : ''}" id="${id}"><circle cx="${P[k][0]}" cy="${P[k][1]}" r="17"/><text x="${P[k][0]}" y="${P[k][1] + 5.5}" text-anchor="middle">${v}</text></g>`;
+    const edge = (id, a, b) => `<line class="fade te" id="${id}" x1="${P[a][0]}" y1="${P[a][1] + 17}" x2="${P[b][0]}" y2="${P[b][1] - 17}"/>`;
+    const tree = (t, l, m, kids) => edge(t + 'e1', 'r', 'l') + edge(t + 'e2', 'r', 'm') + node(t + 'l', 'l', l) + node(t + 'm', 'm', m)
+      + edge(t + 'e3', 'l', 'll') + edge(t + 'e4', 'l', 'lr') + edge(t + 'e5', 'm', 'ml') + edge(t + 'e6', 'm', 'mr')
+      + ['ll', 'lr', 'ml', 'mr'].map((k, i) => node(t + k, k, kids[i], true)).join('');
+    st.innerHTML = `<svg class="sv" viewBox="0 0 340 206" role="img" aria-label="60-ի վերլուծության ծառը">
+      <g class="tn on"><circle cx="170" cy="28" r="17"/><text x="170" y="33.5" text-anchor="middle">60</text></g>
+      ${tree('a', 6, 10, [2, 3, 2, 5])}${tree('b', 4, 15, [2, 2, 3, 5])}
+      <text class="sum fade" id="fx" x="170" y="194" text-anchor="middle">60 = 2 · 2 · 3 · 5</text></svg>`;
+    const q = s => st.querySelector(s);
+    return { q, on(ids, v = true) { ids.forEach(i => q('#' + i).classList.toggle('on', v)); } };
+  },
+  steps: [
+    { t: '<b>60</b>-ը բաղադրյալ թիվ է։ Տեսնենք, թե ինչ պարզ թվերից է այն կազմված։ Քանդենք այն, ինչպես պատը՝ աղյուսների։', d: 0, run() {} },
+    { t: 'Գրենք 60-ը որպես երկու թվի արտադրյալ, օրինակ՝ <b>6 · 10</b>։ Երկուսն էլ դեռ բաղադրյալ են, ուրեմն շարունակում ենք։', d: 900, run(a, at) { at(() => a.on(['ae1', 'ae2', 'al', 'am']), 0); } },
+    { t: '<b>6 = 2 · 3</b>։ 2-ը և 3-ը պարզ են, դրանք այլևս չեն քանդվում։ Պարզ թվերը նշում ենք գույնով։', d: 900, run(a, at) { at(() => a.on(['ae3', 'ae4', 'all', 'alr']), 0); } },
+    { t: '<b>10 = 2 · 5</b>։ Բոլոր ճյուղերը վերջացան պարզ թվերով։ Հավաքում ենք դրանք. 60 = 2 · 2 · 3 · 5։', d: 1900, run(a, at) { at(() => a.on(['ae5', 'ae6', 'aml', 'amr']), 0); at(() => a.on(['fx']), 1200); } },
+    { t: 'Իսկ եթե սկսեինք այլ կերպ՝ <b>60 = 4 · 15</b>։ Այդ դեպքում 4 = 2 · 2 և 15 = 3 · 5։', d: 2600, run(a, at) {
+      at(() => a.on(['ae1', 'ae2', 'ae3', 'ae4', 'ae5', 'ae6', 'al', 'am', 'all', 'alr', 'aml', 'amr'], false), 0);
+      at(() => a.on(['be1', 'be2', 'bl', 'bm']), 700); at(() => a.on(['be3', 'be4', 'bll', 'blr']), 1400); at(() => a.on(['be5', 'be6', 'bml', 'bmr']), 2100); } },
+    { t: 'Նորից <b>2 · 2 · 3 · 5</b>։ Ինչպես էլ քանդես, աղյուսները նույնն են։ Ամեն թիվ ունի պարզ թվերի իր միակ հավաքածուն։', d: 500, run(a, at) { at(() => a.q('#fx').classList.add('hot'), 0); } },
+  ],
+};
+
+/* ============================================================ lesson: factorising in a column */
+const LADDER = {
+  rule: 'Սյունակով վերլուծելիս ամեն անգամ բաժանիր ամենափոքր պարզ թվի վրա, որին թիվը բաժանվում է, մինչև ձախում մնա 1։',
+  setup(st) {
+    const R = [[84, 2], [42, 2], [21, 3], [7, 7], [1, '']];
+    st.innerHTML = `<div class="lad"><div class="ladt">${R.map(([n, p], i) => `<div class="lrow" id="r${i}"><span class="ln">${n}</span><span class="lp">${p}</span></div>`).join('')}</div>
+      <div class="ladr" id="lr">84 = 2 · 2 · 3 · 7</div></div>`;
+    const q = s => st.querySelector(s);
+    q('#r0').classList.add('n');
+    return { q, row(i, at) { at(() => q('#r' + i).classList.add('p'), 0); at(() => q('#r' + (i + 1)).classList.add('n'), 900); } };
+  },
+  steps: [
+    { t: 'Ծառը հարմար է փոքր թվերի համար։ Մեծ թվերը վերլուծում են <b>սյունակով</b>։ Գրում ենք 84-ը և նրանից աջ գծում ուղղահայաց գիծ։', d: 0, run() {} },
+    { t: 'Գտնում ենք ամենափոքր պարզ թիվը, որին 84-ը բաժանվում է։ Այն զույգ է. աջում գրում ենք <b>2</b>, իսկ ներքևում՝ 84 : 2 = 42։', d: 1500, run(a, at) { a.row(0, at); } },
+    { t: '42-ը նորից զույգ է։ Աջում՝ <b>2</b>, ներքևում՝ 42 : 2 = 21։', d: 1500, run(a, at) { a.row(1, at); } },
+    { t: '21-ը 2-ի չի բաժանվում։ Անցնում ենք 3-ին. 2 + 1 = 3, ուրեմն բաժանվում է։ Աջում՝ <b>3</b>, ներքևում՝ 21 : 3 = 7։', d: 1500, run(a, at) { a.row(2, at); } },
+    { t: '7-ը պարզ թիվ է և բաժանվում է միայն ինքն իրեն. աջում՝ <b>7</b>, ներքևում՝ 1։ Երբ ձախում հայտնվում է 1, վերջացրինք։', d: 1500, run(a, at) { a.row(3, at); } },
+    { t: 'Աջ սյունակում հավաքվեցին բոլոր աղյուսները. <b>84 = 2 · 2 · 3 · 7</b>։ Ստուգում. 2 · 2 = 4, 4 · 3 = 12, 12 · 7 = 84։', d: 700, run(a, at) { at(() => { a.q('.ladt').classList.add('done'); a.q('#lr').classList.add('on'); }, 0); } },
+  ],
+};
+
+/* ============================================================ lesson: divisors come in pairs */
+const PAIRS = {
+  rule: 'Բաժանարարները փնտրիր զույգերով՝ փոքրից մեծ։ Կանգ առ, երբ զույգի երկու թվերը հանդիպեն իրար։',
+  setup(st) {
+    const D = [1, 2, 3, 4, 6, 9, 12, 18, 36], x = i => 30 + 35 * i, RY = [96, 72, 48, 24];
+    let g = '<text class="t-m" x="170" y="16" text-anchor="middle" style="font-size:12px">36-ի բաժանարարները</text>';
+    for (let k = 0; k < 4; k++) g += `<g class="fade" id="a${k}"><path class="arc k${k}" d="M${x(k)} 147A${(x(8 - k) - x(k)) / 2} ${RY[k]} 0 0 1 ${x(8 - k)} 147"/>
+      <text class="arct k${k}" x="170" y="${147 - RY[k] - 5}" text-anchor="middle">${D[k]} · ${D[8 - k]}</text></g>`;
+    g += `<g class="fade" id="a4"><circle class="arc k4" cx="${x(4)}" cy="162" r="19"/><text class="arct k4" x="170" y="140" text-anchor="middle">6 · 6</text></g>`;
+    D.forEach((d, i) => { g += `<g class="fade dv k${Math.min(i, 8 - i)}" id="d${i}"><rect x="${x(i) - 15}" y="149" width="30" height="26" rx="8"/><text x="${x(i)}" y="167" text-anchor="middle">${d}</text></g>`; });
+    g += '<text class="sum fade" id="pn" x="170" y="198" text-anchor="middle"></text>';
+    st.innerHTML = `<svg class="sv" viewBox="0 0 340 206" role="img" aria-label="36-ի բաժանարարները զույգերով">${g}</svg>`;
+    const q = s => st.querySelector(s);
+    return { q, pair(k, at, t = 0) { at(() => { q('#d' + k).classList.add('on'); q('#a' + k).classList.add('on'); }, t); at(() => q('#d' + (8 - k)).classList.add('on'), t + 500); }, say(t) { q('#pn').textContent = t; q('#pn').classList.add('on'); } };
+  },
+  steps: [
+    { t: 'Գտնենք <b>36</b>-ի բոլոր բաժանարարները։ Դրանք միշտ գալիս են զույգերով։ Սկսենք ամենափոքրից. 36 = <b>1 · 36</b>։', d: 1100, run(a, at) { a.pair(0, at); } },
+    { t: '36 = <b>2 · 18</b> և 36 = <b>3 · 12</b>։ Ամեն փոքր բաժանարար իր հետ բերում է մեծ զույգին։', d: 2300, run(a, at) { a.pair(1, at); a.pair(2, at, 1200); } },
+    { t: '36 = <b>4 · 9</b>։ Իսկ 5-ի 36-ը չի բաժանվում, ուրեմն 5-ը բաժանարար չէ և զույգ չունի։', d: 1700, run(a, at) { a.pair(3, at); at(() => a.say('5-ը բաժանարար չէ'), 1100); } },
+    { t: '36 = <b>6 · 6</b>։ Այստեղ զույգի երկու թվերը հանդիպեցին։ 6-ից հետո փնտրել պետք չէ. մեծ բաժանարարներն արդեն գտել ենք։', d: 900, run(a, at) { at(() => { a.q('#d4').classList.add('on'); a.q('#a4').classList.add('on'); a.say('6 · 6. զույգը հանդիպեց'); }, 0); } },
+    { t: 'Ստացվեց <b>9 բաժանարար</b>՝ 1, 2, 3, 4, 6, 9, 12, 18, 36։ Ստուգեցինք միայն մինչև 6-ը, իսկ գտանք բոլորը։', d: 500, run(a, at) { at(() => a.say('9 բաժանարար'), 0); } },
+    { t: 'Պարզ թիվն ունի միայն մեկ զույգ, օրինակ՝ <b>37 = 1 · 37</b>։ Այդ պատճառով նրա բաժանարարները ճիշտ երկուսն են։', d: 500, run(a, at) { at(() => a.say('37 = 1 · 37. պարզ թիվը՝ միայն մեկ զույգ'), 0); } },
+  ],
+};
+
+const ICON = {
+  nine: '<path d="M12 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm4.5 4.5V14c0 3-2 5.5-5.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  gaps: '<rect x="3" y="9" width="18" height="6" rx="3" fill="currentColor"/><path d="M9 6v12M15 6v12" stroke="var(--card)" stroke-width="2"/>',
+  sieve: '<path d="M4 5h16l-6 7v6l-4 2v-8z" fill="currentColor"/>',
+  rect: '<g fill="currentColor"><circle cx="6" cy="8" r="2.4"/><circle cx="12" cy="8" r="2.4"/><circle cx="18" cy="8" r="2.4"/><circle cx="6" cy="16" r="2.4"/><circle cx="12" cy="16" r="2.4"/><circle cx="18" cy="16" r="2.4"/></g>',
+  check: '<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  tree: '<path d="M12 7v3M12 10l-6 5M12 10l6 5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="17" r="3" fill="currentColor"/><circle cx="18" cy="17" r="3" fill="currentColor"/>',
+  ladder: '<path d="M13 3v18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 7h4M5 12h4M6 17h3M16 7h3M16 12h3M16 17h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  pairs: '<path d="M4 17a8 8 0 0 1 16 0M8.5 17a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="4" cy="18" r="2" fill="currentColor"/><circle cx="20" cy="18" r="2" fill="currentColor"/>',
+};
+const SCENES = [
+  { id: 't2-nine',  grp: 'Տետր 2', code: 'Տ2 · Ա1', c: 'violet', mins: '2 ր', ic: 'nine',  title: 'Ինչու է աշխատում 9-ի հայտանիշը', sub: 'Թվանշանների գումարը և 9-ական խմբերը', L: NINE },
+  { id: 't2-gaps',  grp: 'Տետր 2', code: 'Տ2 · Ա2', c: 'blue',   mins: '2 ր', ic: 'gaps',  title: 'Կտրվածքներ և կտորներ', sub: 'Ինչու է մեկը միշտ մեկով պակաս', L: GAPS },
+  { id: 't3-rect',   grp: 'Տետր 3', code: 'Տ3 · Ա1', c: 'blue',   mins: '2 ր', ic: 'rect',   title: 'Պարզ և բաղադրյալ թվեր', sub: 'Կետեր, շարքեր և ուղղանկյուններ', L: RECT },
+  { id: 't3-sieve',  grp: 'Տետր 3', code: 'Տ3 · Ա2', c: 'green',  mins: '2 ր', ic: 'sieve',  title: 'Պարզ թվերի մաղը', sub: 'Ինչպես գտնել 1-ից 100 բոլոր պարզ թվերը', L: SIEVE },
+  { id: 't3-check',  grp: 'Տետր 3', code: 'Տ3 · Ա3', c: 'orange', mins: '2 ր', ic: 'check',  title: 'Պա՞րզ է թիվը, թե ոչ', sub: 'Ինչպես ստուգել մեկ թիվ և որտեղ կանգ առնել', L: CHECK },
+  { id: 't3-tree',   grp: 'Տետր 3', code: 'Տ3 · Ա4', c: 'violet', mins: '2 ր', ic: 'tree',   title: 'Թվի աղյուսները', sub: 'Վերլուծություն պարզ արտադրիչների՝ ծառով', L: TREE },
+  { id: 't3-ladder', grp: 'Տետր 3', code: 'Տ3 · Ա5', c: 'blue',   mins: '2 ր', ic: 'ladder', title: 'Վերլուծություն սյունակով', sub: 'Նույն աղյուսները՝ կարգով և արագ', L: LADDER },
+  { id: 't3-pairs',  grp: 'Տետր 3', code: 'Տ3 · Ա6', c: 'green',  mins: '2 ր', ic: 'pairs',  title: 'Բաժանարարները զույգերով', sub: 'Ինչպես գտնել թվի բոլոր բաժանարարները', L: PAIRS },
+];
+
+/* ============================================================ player */
+const PACES = [['1', 'Սովորական'], ['1.5', 'Դանդաղ']];
+const store = {
+  get(k, d) { try { const x = localStorage.getItem(k); return x === null ? d : JSON.parse(x); } catch (e) { return d; } },
+  set(k, x) { try { localStorage.setItem(k, JSON.stringify(x)); } catch (e) {} },
+};
+let pace = +store.get('fz-pace', 1) || 1;
+let seen = store.get('fz-seen', []); if (!Array.isArray(seen)) seen = [];
+let active = null;                      // the lesson on screen, so keys and tab switches can reach it
+
+// Keep the screen on while a lesson plays by itself: nobody touches the phone for a minute and a half.
+let wl = null;
+async function wake(on) {
+  try {
+    if (on && !wl && navigator.wakeLock) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); }
+    else if (!on && wl) { const w = wl; wl = null; await w.release(); }
+  } catch (e) { wl = null; }
+}
+
+function lesson(v, s) {
+  const L = s.L, N = L.steps.length;
+  v.innerHTML = `<div class="lh"><span class="chip">Տեսություն · ${s.mins}</span><h1>${s.title}</h1></div>
+    <div class="card st"><div id="stage"></div></div>
+    <div class="card cap"><div class="caph"><div class="capn" id="capn"></div><button class="again" id="again">↻ Կրկնել շարժումը</button></div><p id="capt" aria-live="polite"></p><div class="bar"><i id="bar"></i></div></div>
+    <div class="dots" id="dots">${Array.from({ length: N }, (_, j) => `<button class="dot" data-i="${j}" aria-label="քայլ ${j + 1}"><i></i></button>`).join('')}</div>
+    <div id="end"></div>
+    <div class="pace" id="pace"><span>Արագություն</span>${PACES.map(([k, t]) => `<button data-p="${k}">${t}</button>`).join('')}</div>
+    <div class="ctl"><button class="rb" id="prev" aria-label="նախորդ քայլ">‹</button><button class="btn" id="pp"></button><button class="rb" id="next" aria-label="հաջորդ քայլ">›</button></div>`;
+  const stage = $('#stage', v);
+  let cur = 0, api = null, playing = false;
+  // An 11-year-old reads a maths sentence at roughly 10 characters a second; never less than 5 seconds a step.
+  const readMs = i => Math.max(5000, L.steps[i].t.replace(/<[^>]+>/g, '').length * 100) * pace;
+  const lookMs = () => 2500 * pace;
+  function settle(upto) {
+    stage.classList.add('instant'); api = L.setup(stage);
+    for (let j = 0; j <= upto; j++) L.steps[j].run(api, f => f());
+    void stage.getBoundingClientRect(); stage.classList.remove('instant');
+  }
+  function bar(ms) {
+    const b = $('#bar', v); b.style.transition = 'none'; b.style.width = '0';
+    if (ms) { void b.offsetWidth; b.style.transition = `width ${ms}ms linear`; b.style.width = '100%'; }
+  }
+  // Show step i: the sentence appears first, the picture moves after `wait`, so there is time to read before watching.
+  function show(i, wait) {
+    stopAll(); settle(i - 1); cur = i; paint();
+    later(() => L.steps[i].run(api, later), wait);
+    if (playing) { const total = wait + L.steps[i].d + lookMs(); bar(total); later(advance, total); } else { bar(0); wake(false); }
+  }
+  function advance() {
+    if (cur < N - 1) show(cur + 1, readMs(cur + 1));
+    else { playing = false; bar(0); wake(false); paint(); }
+  }
+  function play() {            // stay on the current step, give it its full reading time, only then move on
+    playing = true; wake(true); stopAll(); settle(cur); paint();
+    const total = readMs(cur) + lookMs(); bar(total); later(advance, total);
+  }
+  function pause() { playing = false; wake(false); stopAll(); settle(cur); bar(0); paint(); }
+  function toggle() {
+    if (playing) pause();
+    else if (cur === N - 1) { playing = true; wake(true); show(0, readMs(0)); }
+    else play();
+  }
+  const jump = i => { if (i >= 0 && i < N && i !== cur) { playing = false; show(i, 600); } };
+  function paint() {
+    const last = cur === N - 1;
+    $('#capn', v).textContent = `Քայլ ${cur + 1} / ${N}`; $('#capt', v).innerHTML = L.steps[cur].t;
+    [...$('#dots', v).children].forEach((d, j) => { d.className = 'dot' + (j <= cur ? ' on' : '') + (j === cur ? ' now' : ''); });
+    $('#prev', v).disabled = cur === 0; $('#next', v).disabled = last;
+    $('#pp', v).textContent = playing ? '❚❚ Դադար' : last ? '↻ Դիտել սկզբից' : '▶ Դիտել';
+    $('#again', v).hidden = playing || !L.steps[cur].d;
+    v.querySelectorAll('#pace button').forEach(b => { b.classList.toggle('on', +b.dataset.p === pace); b.setAttribute('aria-pressed', +b.dataset.p === pace); });
+    if (last && !seen.includes(s.id)) { seen.push(s.id); store.set('fz-seen', seen); }
+    $('#end', v).innerHTML = last && !playing ? `<div class="end"><div class="el">Հիշիր</div><p>${L.rule}</p><span>Տետրում նշիր «Դիտեցի» և փակիր հեռախոսը։</span></div>` : '';
+    if (last && !playing) { const e = $('.end', v); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }
+  v.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'prev') jump(cur - 1);
+    if (b.id === 'next') jump(cur + 1);
+    if (b.dataset.i) jump(+b.dataset.i);
+    if (b.id === 'again') { playing = false; show(cur, 300); }
+    if (b.id === 'pp') toggle();
+    if (b.dataset.p) { pace = +b.dataset.p; store.set('fz-pace', pace); paint(); }
+  });
+  active = { pause() { if (playing) pause(); }, key(k) { if (k === ' ') toggle(); else if (k === 'ArrowRight') jump(cur + 1); else if (k === 'ArrowLeft') jump(cur - 1); else return false; return true; } };
+  settle(0); paint();
+}
+
+function home(v, missing) {
+  let html = `<h1>Տետրի շարժվող բացատրությունները</h1><p class="lead">Սկանավորիր տետրի QR-ը կամ ընտրիր այստեղ՝ ըստ կոդի։ Ամեն բացատրություն մոտ երկու րոպե է։</p>${missing ? '<p class="miss">Այս կոդով բացատրություն դեռ չկա։ Ընտրիր ցանկից։</p>' : ''}`, grp = '';
+  for (const s of SCENES) {
+    if (s.grp !== grp) { html += `${grp ? '</div>' : ''}<div class="grp">${s.grp}</div><div class="tiles">`; grp = s.grp; }
+    html += `<a class="tile" href="#${s.id}" style="--c:var(--${s.c});--ct:var(--${s.c}-t)"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[s.ic]}</svg></div>
+      <div><span class="k">Տեսություն · ${s.mins}</span><b>${s.title}</b><span class="s">${s.sub}</span></div>
+      <div class="r"><span class="cd">${s.code}</span>${seen.includes(s.id) ? '<span class="ok">✓ Դիտված</span>' : ''}</div></a>`;
+  }
+  v.innerHTML = html + '</div>';
+}
+
+function route() {
+  stopAll(); wake(false); active = null;
+  const id = location.hash.slice(1), s = SCENES.find(x => x.id === id);
+  const old = $('#view'), v = old.cloneNode(false);
+  old.replaceWith(v); v.removeAttribute('style');
+  $('#back').hidden = !s; $('#code').hidden = !s;
+  if (s) {
+    $('#code').textContent = s.code; v.className = 'scene';
+    v.style.setProperty('--c', `var(--${s.c})`); v.style.setProperty('--ct', `var(--${s.c}-t)`);
+    lesson(v, s);
+  } else { v.className = ''; home(v, !!id); }
+  window.scrollTo(0, 0);
+}
+document.documentElement.lang = 'hy';
+$('#back').onclick = () => { location.hash = ''; };
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (document.hidden && active) active.pause(); });
+addEventListener('keydown', e => {
+  if (!active || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ' && e.target.closest && e.target.closest('button,a')) return;
+  if (active.key(e.key)) e.preventDefault();
+});
+route();
+</script>
+</body>
+</html>
