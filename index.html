@@ -194,6 +194,29 @@ p{margin:0}
 .dv rect{fill:var(--k)} .dv text{font-size:13px;font-weight:900;fill:var(--on)!important}
 .k0{--k:var(--blue)} .k1{--k:var(--orange)} .k2{--k:var(--green)} .k3{--k:var(--violet)} .k4{--k:var(--teal)}
 
+/* lesson: common divisors and common bricks (week 4) */
+.cdw{display:flex;flex-direction:column;gap:12px;padding:6px 2px}
+.cdr{display:flex;align-items:center;gap:10px}
+.cdn{flex:none;width:52px;text-align:center;font-weight:900;font-size:1.35rem;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 0}
+.cds{display:flex;flex-wrap:wrap;gap:6px;opacity:0;transition:opacity .5s}
+.cdr.on .cds{opacity:1}
+.cds i{font-style:normal;font-weight:900;font-size:1.05rem;min-width:36px;text-align:center;padding:5px 0;border-radius:10px;border:2px solid var(--line);transition:background .4s,color .4s,border-color .4s,opacity .4s,transform .4s}
+.cds.br i{min-width:44px;border-radius:7px;font-size:1.2rem}
+.cdw.com .cds i.c{border-color:var(--teal);color:var(--teal)}
+.cdw.com .cds i:not(.c){opacity:.4}
+.cdw.top .cds i.g{background:var(--teal);color:var(--on);transform:scale(1.15)}
+.cds i.hit{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.cds i.out{opacity:.35}
+.cdres{min-height:1.6em;text-align:center;font-weight:800;opacity:0;transition:opacity .5s}
+.cdres.on{opacity:1}
+.cdres b{color:var(--teal);font-size:1.2em}
+
+/* lesson: common multiples (week 4) */
+.jl{stroke:var(--mute);stroke-width:2}
+.jt{stroke:var(--line);stroke-width:1.5}
+.jn{font-size:10.5px;font-weight:800}
+.jh text{font-size:13px;font-weight:900;fill:var(--on)!important}
+
 /* wide screens and a phone held sideways: picture on the left, text and controls on the right */
 @media (min-width:760px){
   .app{max-width:960px}
@@ -461,6 +484,73 @@ const PAIRS = {
   ],
 };
 
+/* ============================================================ lesson: common divisors (week 4) */
+const COMMON = {
+  rule: 'Ընդհանուր բաժանարարը բաժանում է երկու թիվն էլ։ Գրիր երկու թվի բաժանարարները, գտիր ընդհանուրները և վերցրու ամենամեծը։',
+  setup(st) {
+    const A = [1, 2, 3, 4, 6, 12], B = [1, 2, 3, 6, 9, 18], C = [1, 2, 3, 6];
+    const row = (n, D, id) => `<div class="cdr" id="${id}"><span class="cdn">${n}</span><div class="cds">${D.map(d => `<i class="${C.includes(d) ? 'c' : ''}${d === 6 ? ' g' : ''}">${d}</i>`).join('')}</div></div>`;
+    st.innerHTML = `<div class="cdw" role="img" aria-label="12-ի և 18-ի բաժանարարները">${row(12, A, 'ra')}${row(18, B, 'rb')}<div class="cdres" id="res"></div></div>`;
+    const q = s => st.querySelector(s);
+    return { q, w: q('.cdw'), say(t) { q('#res').innerHTML = t; q('#res').classList.add('on'); } };
+  },
+  steps: [
+    { t: '12 խնձորը և 18 տանձը պետք է բաժանել <b>միանման տոպրակների</b> մեջ, որ ոչինչ չմնա։ Ամենաշատը քանի՞ տոպրակ կստացվի։', d: 0, run() {} },
+    { t: 'Տոպրակների քանակը պիտի բաժանի և՛ 12-ը, և՛ 18-ը։ Նախ գրենք <b>12</b>-ի բոլոր բաժանարարները՝ զույգերով. 1 · 12, 2 · 6, 3 · 4։', d: 700, run(a, at) { at(() => a.q('#ra').classList.add('on'), 0); } },
+    { t: 'Հիմա <b>18</b>-ի բաժանարարները. 1 · 18, 2 · 9, 3 · 6։', d: 700, run(a, at) { at(() => a.q('#rb').classList.add('on'), 0); } },
+    { t: 'Փնտրենք թվերը, որոնք կան <b>երկու շարքում էլ</b>. 1, 2, 3 և 6։ Սրանք ընդհանուր բաժանարարներն են։', d: 900, run(a, at) { at(() => a.w.classList.add('com'), 0); at(() => a.say('ընդհանուր բաժանարարները՝ 1, 2, 3, 6'), 400); } },
+    { t: 'Դրանցից ամենամեծը <b>6</b>-ն է։ Այն կոչվում է <b>ամենամեծ ընդհանուր բաժանարար</b>։', d: 700, run(a, at) { at(() => { a.w.classList.add('top'); a.say('ամենամեծ ընդհանուր բաժանարարը՝ <b>6</b>'); }, 0); } },
+    { t: 'Ուրեմն ստացվում է <b>6 տոպրակ</b>. ամեն մեկում 12 : 6 = 2 խնձոր և 18 : 6 = 3 տանձ։ Ավելի շատ տոպրակ հնարավոր չէ։', d: 500, run(a, at) { at(() => a.say('<b>6</b> տոպրակ. ամեն մեկում 2 խնձոր և 3 տանձ'), 0); } },
+  ],
+};
+
+/* ============================================================ lesson: the greatest common divisor from common bricks (week 4) */
+const BRICKS = {
+  rule: 'Քանդիր երկու թիվը աղյուսների, զույգ-զույգ նշիր ընդհանուր աղյուսները և բազմապատկիր դրանք։',
+  setup(st) {
+    const row = (n, F, id) => `<div class="cdr" id="${id}"><span class="cdn">${n}</span><div class="cds br">${F.map((f, i) => `<i id="${id}${i}">${f}</i>`).join('')}</div></div>`;
+    st.innerHTML = `<div class="cdw" role="img" aria-label="36-ի և 60-ի աղյուսները">${row(36, [2, 2, 3, 3], 'a')}${row(60, [2, 2, 3, 5], 'b')}<div class="cdres" id="res"></div></div>`;
+    const q = s => st.querySelector(s);
+    return { q, hit(i) { q('#a' + i).classList.add('hit'); q('#b' + i).classList.add('hit'); }, say(t) { q('#res').innerHTML = t; q('#res').classList.add('on'); } };
+  },
+  steps: [
+    { t: 'Մեծ թվերի բոլոր բաժանարարները գրելը երկար է։ Կա ավելի արագ ճանապարհ՝ <b>աղյուսներով</b>։ Գտնենք 36-ի և 60-ի ամենամեծ ընդհանուր բաժանարարը։', d: 0, run() {} },
+    { t: 'Քանդենք առաջին թիվը պարզ արտադրիչների. <b>36 = 2 · 2 · 3 · 3</b>։', d: 700, run(a, at) { at(() => a.q('#a').classList.add('on'), 0); } },
+    { t: 'Հիմա երկրորդը. <b>60 = 2 · 2 · 3 · 5</b>։', d: 700, run(a, at) { at(() => a.q('#b').classList.add('on'), 0); } },
+    { t: 'Նշենք աղյուսները, որոնք կան <b>երկու թվում էլ</b>, զույգ-զույգ. 2-ը 2-ի հետ, ևս մեկ 2-ը 2-ի հետ, և 3-ը 3-ի հետ։', d: 2400, run(a, at) { [0, 1, 2].forEach(i => at(() => a.hit(i), i * 800)); } },
+    { t: '36-ի երկրորդ 3-ը և 60-ի 5-ը <b>զույգ չունեն</b>։ Նրանք ընդհանուր չեն, նրանց չենք վերցնում։', d: 600, run(a, at) { at(() => { a.q('#a3').classList.add('out'); a.q('#b3').classList.add('out'); }, 0); } },
+    { t: 'Բազմապատկենք ընդհանուր աղյուսները. 2 · 2 · 3 = <b>12</b>։ Սա ամենամեծ ընդհանուր բաժանարարն է. 36 = 12 · 3, 60 = 12 · 5։', d: 500, run(a, at) { at(() => a.say('2 · 2 · 3 = <b>12</b>'), 0); } },
+  ],
+};
+
+/* ============================================================ lesson: common multiples on a number line (week 4) */
+const JUMPS = {
+  rule: 'Ընդհանուր բազմապատիկը բաժանվում է երկու թվի վրա էլ։ Ամենափոքրը գտնելու համար գնա մեծ թվի բազմապատիկներով և ամեն մեկը ստուգիր փոքր թվով։',
+  setup(st) {
+    const x = v => 14 + 13 * v, Y = 96;
+    let g = `<text x="14" y="15" style="font-size:11.5px;font-weight:900;fill:var(--blue)">ամեն 4 րոպեն մեկ</text><text x="14" y="180" style="font-size:11.5px;font-weight:900;fill:var(--orange)">ամեն 6 րոպեն մեկ</text>
+      <line class="jl" x1="${x(0)}" y1="${Y}" x2="${x(24)}" y2="${Y}"/>`;
+    for (let v = 0; v <= 24; v++) g += `<line class="jt" x1="${x(v)}" y1="${Y - 3}" x2="${x(v)}" y2="${Y + 3}"/>`;
+    [0, 4, 6, 8, 12, 16, 18, 20, 24].forEach(v => { g += `<text class="jn" x="${x(v)}" y="${Y + 16}" text-anchor="middle">${v}</text>`; });
+    for (let k = 0; k < 6; k++) g += `<g class="fade" id="u${k}"><path class="arc k0" d="M${x(4 * k)} ${Y - 4}Q${x(4 * k + 2)} ${Y - 52} ${x(4 * k + 4)} ${Y - 4}"/><circle cx="${x(4 * k + 4)}" cy="${Y - 4}" r="4.5" fill="var(--blue)"/></g>`;
+    for (let k = 0; k < 4; k++) g += `<g class="fade" id="v${k}"><path class="arc k1" d="M${x(6 * k)} ${Y + 22}Q${x(6 * k + 3)} ${Y + 84} ${x(6 * k + 6)} ${Y + 22}"/><circle cx="${x(6 * k + 6)}" cy="${Y + 22}" r="4.5" fill="var(--orange)"/></g>`;
+    [12, 24].forEach(v => { g += `<g class="fade" id="c${v}"><rect x="${x(v) - 13}" y="${Y - 11}" width="26" height="34" rx="9" fill="none" stroke="var(--teal)" stroke-width="2.6"/></g>`; });
+    g += `<g class="fade jh" id="h12"><rect x="${x(12) - 15}" y="${Y + 4}" width="30" height="17" rx="7" fill="var(--teal)"/><text x="${x(12)}" y="${Y + 17}" text-anchor="middle">12</text></g>`;
+    g += '<text class="sum fade" id="pn" x="170" y="36" text-anchor="middle"></text>';
+    st.innerHTML = `<svg class="sv" viewBox="0 0 340 188" role="img" aria-label="Թվային ուղիղ. ցատկեր 4-ական և 6-ական">${g}</svg>`;
+    const q = s => st.querySelector(s);
+    return { q, say(t) { q('#pn').textContent = t; q('#pn').classList.add('on'); } };
+  },
+  steps: [
+    { t: 'Երկու զանգ հնչեցին միասին։ Մեկը հնչում է ամեն <b>4</b> րոպեն մեկ, մյուսը՝ ամեն <b>6</b>։ Քանի՞ րոպեից նորից միասին կհնչեն։', d: 0, run() {} },
+    { t: 'Առաջին զանգը հնչում է 4, 8, 12, 16, 20, 24 րոպեներին։ Սրանք <b>4-ի բազմապատիկներն</b> են. 4 · 1, 4 · 2, 4 · 3 և այդպես շարունակ։', d: 3000, run(a, at) { for (let k = 0; k < 6; k++) at(() => a.q('#u' + k).classList.add('on'), k * 480); } },
+    { t: 'Երկրորդ զանգը հնչում է 6, 12, 18, 24 րոպեներին։ Սրանք <b>6-ի բազմապատիկներն</b> են։', d: 2400, run(a, at) { for (let k = 0; k < 4; k++) at(() => a.q('#v' + k).classList.add('on'), k * 560); } },
+    { t: 'Որտե՞ղ են երկու ցատկողներն էլ վայրէջք կատարում։ <b>12</b>-ում և <b>24</b>-ում։ Սրանք ընդհանուր բազմապատիկներն են։', d: 900, run(a, at) { at(() => { a.q('#c12').classList.add('on'); a.q('#c24').classList.add('on'); a.say('ընդհանուր բազմապատիկները՝ 12, 24, …'); }, 0); } },
+    { t: 'Դրանցից առաջինը՝ <b>12</b>-ը, <b>ամենափոքր ընդհանուր բազմապատիկն</b> է։ Զանգերը նորից միասին կհնչեն 12 րոպեից։', d: 700, run(a, at) { at(() => { a.q('#h12').classList.add('on'); a.say('ամենափոքր ընդհանուր բազմապատիկը՝ 12'); }, 0); } },
+    { t: 'Ընդհանուր բազմապատիկները երբեք չեն վերջանում. 12, 24, 36, 48, … Դրա համար բազմապատիկներից փնտրում ենք <b>ամենափոքրը</b>, իսկ բաժանարարներից՝ ամենամեծը։', d: 500, run(a, at) { at(() => a.say('12, 24, 36, 48, … վերջ չկա'), 0); } },
+  ],
+};
+
 const ICON = {
   nine: '<path d="M12 4a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm4.5 4.5V14c0 3-2 5.5-5.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
   gaps: '<rect x="3" y="9" width="18" height="6" rx="3" fill="currentColor"/><path d="M9 6v12M15 6v12" stroke="var(--card)" stroke-width="2"/>',
@@ -470,6 +560,9 @@ const ICON = {
   tree: '<path d="M12 7v3M12 10l-6 5M12 10l6 5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="17" r="3" fill="currentColor"/><circle cx="18" cy="17" r="3" fill="currentColor"/>',
   ladder: '<path d="M13 3v18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 7h4M5 12h4M6 17h3M16 7h3M16 12h3M16 17h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
   pairs: '<path d="M4 17a8 8 0 0 1 16 0M8.5 17a3.5 3.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="4" cy="18" r="2" fill="currentColor"/><circle cx="20" cy="18" r="2" fill="currentColor"/>',
+  common: '<circle cx="9" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="15" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 6.3a6.5 6.5 0 0 1 0 11.4 6.5 6.5 0 0 1 0-11.4z" fill="currentColor"/>',
+  bricks: '<g fill="currentColor"><rect x="3" y="5" width="8" height="6" rx="1.5"/><rect x="13" y="5" width="8" height="6" rx="1.5"/><rect x="3" y="13" width="8" height="6" rx="1.5"/><rect x="13" y="13" width="8" height="6" rx="1.5" opacity=".4"/></g>',
+  jumps: '<path d="M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 15q4-10 8 0M12 15q4-10 8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="2.6" fill="currentColor"/>',
 };
 const SCENES = [
   { id: 't2-nine',  grp: 'Տետր 2', code: 'Տ2 · Ա1', c: 'violet', mins: '2 ր', ic: 'nine',  title: 'Ինչու է աշխատում 9-ի հայտանիշը', sub: 'Թվանշանների գումարը և 9-ական խմբերը', L: NINE },
@@ -480,6 +573,9 @@ const SCENES = [
   { id: 't3-tree',   grp: 'Տետր 3', code: 'Տ3 · Ա4', c: 'violet', mins: '2 ր', ic: 'tree',   title: 'Թվի աղյուսները', sub: 'Վերլուծություն պարզ արտադրիչների՝ ծառով', L: TREE },
   { id: 't3-ladder', grp: 'Տետր 3', code: 'Տ3 · Ա5', c: 'blue',   mins: '2 ր', ic: 'ladder', title: 'Վերլուծություն սյունակով', sub: 'Նույն աղյուսները՝ կարգով և արագ', L: LADDER },
   { id: 't3-pairs',  grp: 'Տետր 3', code: 'Տ3 · Ա6', c: 'green',  mins: '2 ր', ic: 'pairs',  title: 'Բաժանարարները զույգերով', sub: 'Ինչպես գտնել թվի բոլոր բաժանարարները', L: PAIRS },
+  { id: 't4-common', grp: 'Տետր 4', code: 'Տ4 · Ա1', c: 'green',  mins: '2 ր', ic: 'common', title: 'Ընդհանուր բաժանարարներ', sub: 'Ինչ է ամենամեծ ընդհանուր բաժանարարը', L: COMMON },
+  { id: 't4-bricks', grp: 'Տետր 4', code: 'Տ4 · Ա2', c: 'violet', mins: '2 ր', ic: 'bricks', title: 'Ընդհանուր աղյուսներ', sub: 'Ամենամեծ ընդհանուր բաժանարարը՝ արագ ճանապարհով', L: BRICKS },
+  { id: 't4-lcm',    grp: 'Տետր 4', code: 'Տ4 · Ա3', c: 'orange', mins: '2 ր', ic: 'jumps',  title: 'Ընդհանուր բազմապատիկներ', sub: 'Ե՞րբ երկու զանգը նորից միասին կհնչեն', L: JUMPS },
 ];
 
 /* ============================================================ player */
